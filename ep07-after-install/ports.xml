@@ -1,0 +1,5 @@
+<!-- 放到 config.d/ports.xml：把原生端口从 9000 改成 9001，HTTP 从 8123 改成 8124 -->
+<clickhouse>
+    <tcp_port>9001</tcp_port>
+    <http_port>8124</http_port>
+</clickhouse>

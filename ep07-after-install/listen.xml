@@ -1,0 +1,4 @@
+<!-- 放到 config.d/listen.xml：允许其他机器连接。开放前先给 default 用户设密码，并配好防火墙。 -->
+<clickhouse>
+    <listen_host>0.0.0.0</listen_host>
+</clickhouse>
