@@ -52,11 +52,13 @@ ORDER BY (customer_id, ts);   -- 为什么这么选：第二季讲
 INSERT INTO demo.orders
 SELECT
     number                                   AS order_id,
-    rand() % 1000000                         AS customer_id,
-    rand() % 50000                           AS product_id,
-    round(rand() % 100000 / 100, 2)          AS amount,
-    now() - rand() % 31536000                AS ts
+    rand(1) % 1000000                        AS customer_id,
+    rand(2) % 50000                          AS product_id,
+    round(rand(3) % 100000 / 100, 2)         AS amount,
+    now() - rand(4) % 31536000               AS ts
 FROM numbers(100000000);
+-- 注意：同一条 SQL 里写好几个 rand()，ClickHouse 会把它们当成同一个表达式、算出同一个值。
+-- 所以这里写成 rand(1)、rand(2)…… 括号里的数字不同，四列才是各自独立的随机数。
 
 -- 验证
 SELECT 'customers' AS t, count() FROM demo.customers
