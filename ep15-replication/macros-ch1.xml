@@ -1,0 +1,8 @@
+<!-- 第 15 集：宏。Replicated 表的路径用 {shard} {replica}，别写死机器名 -->
+<clickhouse>
+    <macros>
+        <cluster>c1</cluster>
+        <shard>01</shard>
+        <replica>ch1</replica>
+    </macros>
+</clickhouse>

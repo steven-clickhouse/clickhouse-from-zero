@@ -1,0 +1,42 @@
+# 第 15 集：两个副本 + 一个 Keeper 的最小集群
+# 从零开始学 ClickHouse（个人项目，不代表公司）
+# 启动：docker compose up -d
+# 连接：docker compose exec ch1 clickhouse-client
+# 动手题：docker compose stop ch1 → 往 ch2 写 → docker compose start ch1 → 看 ch1 追平
+
+services:
+  keeper:
+    image: clickhouse/clickhouse-keeper:latest
+    container_name: keeper
+    volumes:
+      - ./keeper.xml:/etc/clickhouse-keeper/keeper_config.xml
+    ports:
+      - "9181:9181"
+
+  ch1:
+    image: clickhouse/clickhouse-server:latest
+    container_name: ch1
+    hostname: ch1
+    depends_on: [keeper]
+    volumes:
+      - ./cluster.xml:/etc/clickhouse-server/config.d/cluster.xml
+      - ./macros-ch1.xml:/etc/clickhouse-server/config.d/macros.xml
+    ports:
+      - "9001:9000"
+      - "8124:8123"
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+
+  ch2:
+    image: clickhouse/clickhouse-server:latest
+    container_name: ch2
+    hostname: ch2
+    depends_on: [keeper]
+    volumes:
+      - ./cluster.xml:/etc/clickhouse-server/config.d/cluster.xml
+      - ./macros-ch2.xml:/etc/clickhouse-server/config.d/macros.xml
+    ports:
+      - "9002:9000"
+      - "8125:8123"
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
