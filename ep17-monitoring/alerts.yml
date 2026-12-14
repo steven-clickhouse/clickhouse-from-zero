@@ -1,0 +1,46 @@
+# 第 17 集：Prometheus 告警规则起步值（示例，按业务调）
+# 从零开始学 ClickHouse（个人项目，不代表公司）
+groups:
+  - name: clickhouse
+    rules:
+      - alert: ClickHouseTooManyParts
+        expr: ClickHouse_AsyncMetrics_MaxPartCountForPartition > 300
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "单分区 parts 过多，写入批次太小（见 ep11）。默认 3000 会拒绝写入"
+
+      - alert: ClickHouseReplicaLag
+        expr: ClickHouse_AsyncMetrics_ReplicasMaxAbsoluteDelay > 300
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "副本延迟超过 5 分钟"
+
+      - alert: ClickHouseDiskHigh
+        expr: ClickHouse_AsyncMetrics_DiskUsed_default / (ClickHouse_AsyncMetrics_DiskUsed_default + ClickHouse_AsyncMetrics_DiskAvailable_default) > 0.8
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "磁盘使用超过 80%（90% 请设 critical）"
+
+      - alert: ClickHouseMemoryHigh
+        expr: ClickHouse_Metrics_MemoryTracking / ClickHouse_AsyncMetrics_OSMemoryTotal > 0.85
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "内存使用超过物理内存 85%"
+
+      - alert: ClickHouseQueryFailureRate
+        expr: rate(ClickHouse_ProfileEvents_FailedQuery[5m]) / rate(ClickHouse_ProfileEvents_Query[5m]) > 0.01
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "查询失败率超过 1%"
+
+      - alert: ClickHouseMergesBacklog
+        expr: ClickHouse_Metrics_BackgroundMergesAndMutationsPoolTask > 16
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "后台合并持续积压"
