@@ -31,11 +31,36 @@
 | 13 | [ep13-join](ep13-join/) | JOIN 该怎么写：小表放右边、字典、26.11 新优化器、两个坑 |
 | 14 | [ep14-materialized-view](ep14-materialized-view/) | 物化视图：插入触发器、SummingMergeTree、-State/-Merge |
 
+### 第三季 · 生产实战
+
+| 集 | 目录 | 主题 |
+|---|---|---|
+| 15 | [ep15-replication](ep15-replication/) | 副本与分片：ReplicatedMergeTree、Keeper、Distributed（含两副本 docker-compose） |
+| 16 | [ep16-slow-query](ep16-slow-query/) | 这条 SQL 为什么慢：query_log、EXPLAIN indexes、四种病因、KILL QUERY |
+| 17 | [ep17-monitoring](ep17-monitoring/) | 监控与告警：三张系统表、Prometheus 配置、告警规则起步值 |
+| 18 | [ep18-backup](ep18-backup/) | 备份与恢复：BACKUP / 增量 / RESTORE、每周全量每天增量脚本 |
+| 19 | [ep19-managed](ep19-managed/) | 自建 vs 托管：六件事清单、存算分离、怎么选 |
+
+### 第四季 · 深入引擎
+
+| 集 | 目录 | 主题 |
+|---|---|---|
+| 20 | [ep20-parts](ep20-parts/) | parts 与合并：一次插一条为什么会插崩、Too many parts、两个阈值 |
+| 21 | [ep21-partition-ttl](ep21-partition-ttl/) | 分区与 TTL：分区管数据不管查询、DROP PARTITION、冷热分层与自动删除 |
+| 22 | [ep22-skip-index](ep22-skip-index/) | 跳数索引与 Projection：minmax / bloom_filter、假设索引 EXPLAIN WHATIF |
+| 23 | [ep23-codec](ep23-codec/) | 压缩编码：Delta、DoubleDelta、Gorilla、T64，先测再改 |
+| 24 | [ep24-update-delete](ep24-update-delete/) | 更新和删除：mutation、标准 UPDATE 补丁、DELETE、ReplacingMergeTree |
+| 25 | [ep25-query-execution](ep25-query-execution/) | 一条查询怎么跑：EXPLAIN PIPELINE / ANALYZE、max_threads、GROUP BY 落盘 |
+
+第四季的数字都在 26.11.19、2 核机器上实测，换机器会不一样，看相对大小就好。
+
 ## 怎么用
 
 1. 先按 [ep06-setup](ep06-setup/) 装好环境（本地单文件、Docker 或云上托管三选一）。
 2. 跑 `ep06-setup/data.sql` 生成演示数据：`customers`（100 万）、`products`（5 万）、`orders`（1 亿）三张表。后面所有集的 SQL 都建立在这套数据上。
 3. 进对应集的目录，按文件顺序执行。第 13 集会建 `demo.customers_dict` / `demo.products_dict` 两个字典，第 14 集的物化视图用到它们，请按顺序跑。
+
+> 更新（第四季）：`ep06-setup/data.sql` 里的 `rand()` 改成了 `rand(1)`…`rand(4)`。同一条 SQL 里写好几个不带参数的 `rand()` 会被当成同一个表达式，算出同一个值，原来的 `product_id` 恰好等于 `customer_id % 50000`。第四季的索引、压缩实验需要各列独立，请重新跑一次 `data.sql`。
 
 所有 SQL 在 ClickHouse 26.x 上验证；函数名、设置名以 [官方文档](https://clickhouse.com/docs) 为准，发现跑不通请提 issue 并附上 `SELECT version()` 的输出和报错。
 
