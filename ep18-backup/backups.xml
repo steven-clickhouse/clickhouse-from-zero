@@ -1,0 +1,16 @@
+<!-- 第 18 集：允许备份到本地磁盘。放到 /etc/clickhouse-server/config.d/backups.xml
+     生产上请备到对象存储（S3 / OSS / COS），见 backup.sql -->
+<clickhouse>
+    <storage_configuration>
+        <disks>
+            <backups>
+                <type>local</type>
+                <path>/backups/</path>
+            </backups>
+        </disks>
+    </storage_configuration>
+    <backups>
+        <allowed_disk>backups</allowed_disk>
+        <allowed_path>/backups/</allowed_path>
+    </backups>
+</clickhouse>
