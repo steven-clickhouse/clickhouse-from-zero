@@ -54,6 +54,19 @@
 
 第四季的数字都在 26.11.19、2 核机器上实测，换机器会不一样，看相对大小就好。
 
+### 第五季 · 新场景
+
+| 集 | 目录 | 主题 |
+|---|---|---|
+| 26 | [ep26-full-text-search](ep26-full-text-search/) | 全文搜索：text 索引、hasToken，有了索引 LIKE 反而更慢 |
+| 27 | [ep27-vector-search](ep27-vector-search/) | 向量搜索：暴力比 vs HNSW 向量索引、召回率、QBit 只读前几位 |
+| 28 | [ep28-data-lake](ep28-data-lake/) | 直接查湖里的数据：file() / s3() 查 Parquet、排序和 row group、Iceberg |
+| 29 | [ep29-refreshable-mv](ep29-refreshable-mv/) | 可刷新物化视图：REFRESH EVERY、SYSTEM REFRESH VIEW、和增量物化视图怎么选 |
+| 30 | [ep30-access-control](ep30-access-control/) | 权限与多租户：用户、GRANT、行策略、设置档案、配额、角色 |
+| 31 | [ep31-capstone](ep31-capstone/) | 收官实战：埋点分析后端，表设计、物化视图、日活、漏斗、留存 |
+
+第五季的数字也是在 26.11.19、2 核机器上实测。第 26、27、31 集用的是 SQL 里现场生成的模拟数据，不依赖 `ep06-setup/data.sql`；第 28–30 集用 `demo.orders`。注释里的“片中 x 秒”是视频里的实测值，数据量改小以后数字会跟着变。
+
 ## 怎么用
 
 1. 先按 [ep06-setup](ep06-setup/) 装好环境（本地单文件、Docker 或云上托管三选一）。
