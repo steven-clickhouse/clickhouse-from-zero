@@ -1,0 +1,31 @@
+{
+ "question": "这个月 AI 功能里，哪个最烧钱？前三名各花了多少？",
+ "answer": "这个月AI功能中，最烧钱的是\"文档总结\"，花费816543.89元；前三名分别是：文档总结（816543.89元）、代码助手（280593.18元）、聊天（163651.01元）。",
+ "steps": [
+  {
+   "tool": "list_databases",
+   "args": {},
+   "seconds": 0.09,
+   "result": "name\nINFORMATION_SCHEMA\ndefault\ninformation_schema\ns6\nsystem"
+  },
+  {
+   "tool": "list_tables",
+   "args": {
+    "database": "s6"
+   },
+   "seconds": 0.083,
+   "result": "table\tcolumns\nkb\t['id UInt32','code String','tpl String','cat LowCardinality(String)','text String','emb Array(Float32)']\nllm_logs\t['ts DateTime','trace_id UUID','user_id UInt32','model LowCardinality(String)','prompt String','completion String','tokens_in UInt32','tokens_out UInt32','cost Decimal(12, 6)','latency_ms UInt32']\nusers\t['user_id UInt32','name String','phone String','email String','api_key String','plan LowCardinality(String)']\nllm_usage\t['ts DateTime','user_id UInt32','feature LowCardinality(String)','model LowCardinality(String)','tokens_in UInt32','tokens_out UInt32','cost Decim"
+  },
+  {
+   "tool": "run_select_query",
+   "args": {
+    "query": "SELECT feature, SUM(cost) as total_cost FROM s6.llm_usage WHERE ts >= toStartOfMonth(now()) GROUP BY feature ORDER BY total_cost DESC LIMIT 3"
+   },
+   "seconds": 0.347,
+   "result": "feature\ttotal_cost\n文档总结\t816543.894856\n代码助手\t280593.182198\n聊天\t163651.01093"
+  }
+ ],
+ "tokens_in": 2092,
+ "tokens_out": 250,
+ "seconds": 9.9
+}
