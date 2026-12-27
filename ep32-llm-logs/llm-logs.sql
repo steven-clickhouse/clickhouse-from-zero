@@ -58,4 +58,4 @@ SELECT ts, model, left(prompt, 30), cost FROM s6.llm_logs WHERE user_id = 4242 A
 SELECT ts, user_id, model, tokens_in + tokens_out tokens, cost FROM s6.llm_logs ORDER BY cost DESC LIMIT 10;
 
 -- 补充（没放进片子）：在 prompt 里做 LIKE 模糊搜，没有索引只能全表扫，片中机器上 2.6 秒
-SELECT count() FROM s6.llm_logs WHERE prompt LIKE '%退款%部署%';
+SELECT count() FROM s6.llm_logs WHERE prompt LIKE '%退款%价格%';
