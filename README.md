@@ -75,8 +75,9 @@
 | 33 | [ep33-token-cost](ep33-token-cost/) | 揪出最烧钱的 1% 用户：按用户排名、按功能拆、失控 Agent、按小时告警 |
 | 34 | [ep34-hybrid-search](ep34-hybrid-search/) | RAG 检索：向量 + 关键词混合检索（RRF），96 个提问找对率 67% → 93% |
 | 35 | [ep35-sql-agent](ep35-sql-agent/) | 让 Agent 自己写 SQL：三个只读查库工具，也能把用户手机号查出来 |
+| 36 | [ep36-vs-starrocks](ep36-vs-starrocks/) | 和 StarRocks 同样 2 核实测：宽表聚合 ClickHouse 快，大表 join 大表 StarRocks 快 4.8 倍 |
 
-第六季在 ClickHouse 27.1.1 上用 `clickhouse local` 实测，`max_threads = 2`，每条查询跑 3 次取中位数，数据都是模拟数据（库名 `s6`），不依赖 `ep06-setup/data.sql`。第 34、35 集要调用通义（DashScope）的 embedding 和大模型接口，需要自己的 API Key；第 35 集用的是第 33 集的数据。
+第六季在 ClickHouse 27.1.1 上用 `clickhouse local` 实测，`max_threads = 2`，每条查询跑 3 次取中位数，数据都是模拟数据（库名 `s6`），不依赖 `ep06-setup/data.sql`。第 34、35 集要调用通义（DashScope）的 embedding 和大模型接口，需要自己的 API Key；第 35 集用的是第 33 集的数据。第 36 集是插播的对比测试，用 Docker 跑 ClickHouse 26.12.8 和 StarRocks 4.2.1，各限 2 核 8 GB，做法和全部结果见 [ep36-vs-starrocks](ep36-vs-starrocks/)。
 
 > 第 4 集重制版的数字来自公开的 [ClickBench](https://github.com/ClickHouse/ClickBench)，不是自己实测，查询和出处见 [ep04-with-mysql/clickbench.sql](ep04-with-mysql/clickbench.sql)。
 
