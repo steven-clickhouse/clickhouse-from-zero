@@ -12,7 +12,7 @@
 
 - 测一边时，另一边容器停掉；测试客户端绑在另外 2 个核上（`taskset -c 2,3`）。
 - 每条查询先预热 1 次，再跑 3 次取中位数（`run.py`）。并发测试每档跑 20 秒（`conc.py`）。
-- 两边查询结果一致（例如 payments 都是 5000 万条，fee 合计 124,702,413.74）。
+- 8 条查询两边返回的 18,170 行结果逐行比对，全部一致（`dump.py`，小数末尾的 0 不计）。
 
 ## 数据（`ck-gen.sql`、`ck-gen2.sql`，确定性生成，可复现）
 
@@ -36,7 +36,7 @@
 
 补充：
 - J4 在 ClickHouse 上换 join 算法也差不多：parallel_hash 17.5–18.3 秒，full_sorting_merge 16.3–17.2 秒。
-- J1 在 StarRocks 上默认会把聚合下推到 join 之前，产生大量中间分组，所以慢（第一次跑、pipeline_dop 还是默认值时，直接超了 BE 的内存上限）。`SET cbo_push_down_aggregate_mode=-1` 关掉后 3.2–3.6 秒，比 ClickHouse 快。视频里用的是默认设置的结果。
+- J1 在 StarRocks 上默认会把聚合下推到 join 之前，产生大量中间分组，所以慢（第一次跑、pipeline_dop 还是默认值时，直接超了 BE 的内存上限）。`SET cbo_push_down_aggregate_mode=-1` 关掉后 3.2–3.6 秒，比 ClickHouse 的 4.5 秒快。所以三表 join 谁快取决于这个设置，不能只看上表的默认结果。
 
 ## 并发（20 秒，QPS 越大越好）
 
@@ -48,6 +48,15 @@
 | C2 星型看板：某天订单 join 商品 按品类汇总 | 1 | 65 / 30 ms | 26 / 73 ms |
 | | 16 | 92 / 260 ms | 51 / 598 ms |
 | | 64 | 94 / 1506 ms | 57 / 1594 ms |
+
+64 个连接这一档换 StarRocks 的 `pipeline_dop` 又各测了一轮（先预热），结论不变：
+
+| `pipeline_dop` | C1 QPS | C2 QPS |
+|---|---|---|
+| 1 | 135 | 52 |
+| 0（自动，默认） | 149 | 69 |
+| 2 | 151 | 58 |
+| ClickHouse 同一轮 | 327 | 102 |
 
 ## 怎么复现
 
