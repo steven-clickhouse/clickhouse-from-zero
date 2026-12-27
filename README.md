@@ -67,6 +67,16 @@
 
 第五季的数字也是在 26.11.19、2 核机器上实测。第 26、27、31 集用的是 SQL 里现场生成的模拟数据，不依赖 `ep06-setup/data.sql`；第 28–30 集用 `demo.orders`。注释里的“片中 x 秒”是视频里的实测值，数据量改小以后数字会跟着变。
 
+### 第六季 · ClickHouse 遇上大模型
+
+| 集 | 目录 | 主题 |
+|---|---|---|
+| 32 | [ep32-llm-logs](ep32-llm-logs/) | 大模型调用日志：500 万次请求存多大、按模型算账、p95 延迟、查一个用户的对话 |
+
+第六季在 ClickHouse 27.1.1 上用 `clickhouse local` 实测，`max_threads = 2`，每条查询跑 3 次取中位数，数据都是 SQL 里现场生成的模拟数据（库名 `s6`），不依赖 `ep06-setup/data.sql`。
+
+> 第 4 集重制版的数字来自公开的 [ClickBench](https://github.com/ClickHouse/ClickBench)，不是自己实测，查询和出处见 [ep04-with-mysql/clickbench.sql](ep04-with-mysql/clickbench.sql)。
+
 ## 怎么用
 
 1. 先按 [ep06-setup](ep06-setup/) 装好环境（本地单文件、Docker 或云上托管三选一）。
